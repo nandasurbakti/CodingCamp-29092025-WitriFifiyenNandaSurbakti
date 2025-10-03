@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="styles/style.css" />
+    <title>Aplikasi To-Do List</title>
+  </head>
+  <body>
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat-card total">
+          <div class="stat-label">Total Tugas/Kegiatan</div>
+          <div class="stat-value total">
+            <svg
+              class="stat-icon"
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path
+                d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"
+              ></path>
+            </svg>
+            <span id="totalCount">0</span>
+          </div>
+        </div>
+        <div class="stat-card completed">
+          <div class="stat-label">Tugas/Kegiatan Selesai</div>
+          <div class="stat-value completed">
+            <svg
+              class="stat-icon"
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+            </svg>
+            <span id="completedCount">0</span>
+          </div>
+        </div>
+        <div class="stat-card pending">
+          <div class="stat-label">Pending</div>
+          <div class="stat-value pending">
+            <svg
+              class="stat-icon"
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <circle cx="12" cy="12" r="10"></circle>
+              <polyline points="12 6 12 12 16 14"></polyline>
+            </svg>
+            <span id="pendingCount">0</span>
+          </div>
+        </div>
+        <div class="stat-card progress">
+          <div class="stat-label">Progress</div>
+          <div class="stat-value progress">
+            <svg
+              class="stat-icon"
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path>
+            </svg>
+            <span id="progressCount">0%</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Form Section -->
+      <div class="form-section">
+        <form id="todoForm">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="todoInput" class="form-label">Tugas/Kegiatan</label>
+              <input
+                type="text"
+                id="todoInput"
+                placeholder="tambah tugas/kegiatan"
+                aria-label="Task description"
+              />
+              <div class="error" id="todoError">
+                Tugas/Kegiatan tidak boleh kosong
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="dateInput" class="form-label">Tanggal</label>
+              <input type="date" id="dateInput" aria-label="Due date" />
+              <div class="error" id="dateError">Pilih tanggal yang valid</div>
+            </div>
+            <button type="submit" class="btn-add" aria-label="Add new task">
+              +
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Controls Section -->
+      <div class="controls-section">
+        <div class="search-box">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <circle cx="11" cy="11" r="8"></circle>
+            <path d="m21 21-4.35-4.35"></path>
+          </svg>
+          <input
+            type="text"
+            id="searchInput"
+            placeholder="cari tugas/egiatan (Ctrl+F)"
+          />
+        </div>
+        <div class="controls-right">
+          <button class="btn-secondary" id="filterBtn">
+            <svg
+              width="16"
+              height="16"
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <polygon
+                points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"
+              ></polygon>
+            </svg>
+            FILTER
+          </button>
+          <button class="btn-delete-all" id="deleteAllBtn">
+            <svg
+              width="16"
+              height="16"
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <polyline points="3 6 5 6 21 6"></polyline>
+              <path
+                d="M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2"
+              ></path>
+            </svg>
+            HAPUS SEMUA
+          </button>
+        </div>
+      </div>
+
+      <div class="table-section">
+        <div class="table-header">
+          <button class="btn-sort" id="sortBtn">
+            <svg
+              width="14"
+              height="14"
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path d="M3 6h18M7 12h10M11 18h2"></path>
+            </svg>
+            Data tugas/kegiatan
+          </button>
+          <svg
+            width="16"
+            height="16"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          ></svg>
+        </div>
+        <div class="table-columns">
+          <div>Tugas/Kegiatan</div>
+          <div>Tanggal</div>
+          <div>STATUS</div>
+          <div>ACTIONS</div>
+        </div>
+        <div id="taskList">
+          <div class="empty-state">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path d="M9 11l3 3L22 4"></path>
+              <path
+                d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"
+              ></path>
+            </svg>
+            <p>Tugas/Kegiatan tidak ditemukan</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Filter Modal -->
+    <div class="filter-modal" id="filterModal">
+      <div class="filter-content">
+        <div class="filter-title">Filter Tugas/Kegiatan</div>
+        <div class="filter-options">
+          <button class="filter-option active" data-filter="all">
+            Semua Tugas/Kegiatan
+          </button>
+          <button class="filter-option" data-filter="today">Hari ini</button>
+          <button class="filter-option" data-filter="upcoming">
+            Akan datang
+          </button>
+          <button class="filter-option" data-filter="completed">Selesai</button>
+          <button class="filter-option" data-filter="pending">Pending</button>
+        </div>
+      </div>
+    </div>
+    <script src="script/script.js"></script>
+  </body>
+</html>
