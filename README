@@ -1,0 +1,26 @@
+To Do List Web App
+
+Aplikasi web sederhana untuk mengelola daftar tugas (to do list). Dibangun menggunakan HTML, CSS, dan JavaScript tanpa framework tambahan.
+
+Fitur
+
+Tambah tugas baru
+Hapus tugas
+Tandai tugas selesai (completed)
+
+Cara Menjalankan
+
+Clone repository ini:
+git clone https://github.com/nandasurbakti/CodingCamp-29092025-WitriFifiyenNandaSurbakti.git
+
+Masuk ke folder project:
+cd todo-list
+
+Buka file index.html di browser (double-click atau drag ke browser).
+
+Struktur Folder
+.
+├── index.html
+├── style.css
+├── script.js
+└── README.md
